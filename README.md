@@ -4,12 +4,10 @@ A lightweight, responsive weather app that searches for a city and shows current
 
 ![Daylight Weather project cover](media/linkedin-thumbnail.png)
 
-Live demo: add your GitHub Pages URL here after enabling Pages.
-
 ## Project structure
 
 ```text
-weather-app/
+daylight-weather/
 ├── index.html
 ├── .gitignore
 ├── README.md
@@ -44,4 +42,4 @@ Weather and city searches are sent to the public [Open-Meteo APIs](https://open-
 ## Project links
 
 - Repository: https://github.com/koppisettyrevanth/daylight-weather
-- Demo: pending GitHub Pages setup
+- Live demo: not hosted yet; use the local run instructions above.
