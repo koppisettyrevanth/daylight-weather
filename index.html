@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eef5fb">
+    <meta name="description" content="A simple, beautiful weather forecast for your day.">
+    <title>Daylight — Weather, at a glance</title>
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./src/styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Daylight home">
+          <span class="brand-mark" aria-hidden="true">☀</span>
+          <span>daylight</span>
+        </a>
+        <span class="data-note"><span class="status-dot"></span> Forecasts by Open-Meteo</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR DAY, IN FORECAST</p>
+        <h1 id="page-title">A little more sunshine in your plans.</h1>
+        <p class="intro-copy">Check the weather where you are—or anywhere you’re headed.</p>
+        <form class="search" id="location-form" role="search">
+          <label class="sr-only" for="location-input">Search for a city</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="location-input" name="location" type="search" placeholder="Search a city..." autocomplete="off" required>
+          <button type="submit">Find weather <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="search-status" id="search-status" role="status" aria-live="polite">Try a city name like Lisbon, Tokyo, or Toronto.</p>
+      </section>
+
+      <section class="weather-content" id="weather-content" aria-live="polite" aria-busy="false" hidden>
+        <div class="location-heading">
+          <div>
+            <p class="eyebrow">RIGHT NOW</p>
+            <h2 id="location-name">—</h2>
+          </div>
+          <div class="location-tools">
+            <span class="local-time" id="local-time"></span>
+            <div class="unit-toggle" role="group" aria-label="Temperature units">
+              <button type="button" data-unit="celsius" aria-pressed="true">°C</button>
+              <button type="button" data-unit="fahrenheit" aria-pressed="false">°F</button>
+            </div>
+          </div>
+        </div>
+
+        <article class="current-card" aria-label="Current weather">
+          <div class="current-main">
+            <span class="weather-symbol" id="current-icon" aria-hidden="true"></span>
+            <div>
+              <p class="condition" id="current-condition">—</p>
+              <p class="temperature"><span id="current-temperature">—</span><span class="degree">°</span></p>
+              <p class="feels-like">Feels like <span id="feels-like">—</span></p>
+            </div>
+          </div>
+          <div class="current-details">
+            <div class="detail"><span class="detail-icon" aria-hidden="true">↗</span><span><small>Wind</small><strong id="wind-speed">—</strong></span></div>
+            <div class="detail"><span class="detail-icon" aria-hidden="true">◌</span><span><small>Humidity</small><strong id="humidity">—</strong></span></div>
+            <div class="detail"><span class="detail-icon" aria-hidden="true">☂</span><span><small>Rain chance</small><strong id="rain-chance">—</strong></span></div>
+          </div>
+        </article>
+
+        <section class="forecast-section" aria-labelledby="forecast-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE WEEK AHEAD</p>
+              <h2 id="forecast-title">7-day forecast</h2>
+            </div>
+            <span class="section-caption">A little planning goes a long way.</span>
+          </div>
+          <div class="forecast-grid" id="forecast-grid"></div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>Weather for curious days.</span>
+        <span>Powered by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span>
+      </footer>
+    </main>
+  </body>
+</html>
